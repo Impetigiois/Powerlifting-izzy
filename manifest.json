@@ -1,7 +1,7 @@
 {
   "name": "Izzy's Chimera Workout",
   "short_name": "Izzy's Chimera",
-  "description": "7-week Westside-style max strength block for bench, squat and deadlift.",
+  "description": "7-week max strength block for bench, squat and deadlift.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

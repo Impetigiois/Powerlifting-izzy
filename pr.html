@@ -1,0 +1,49 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name=theme-color content="#101c24"><meta name=apple-mobile-web-app-capable content=yes><meta name=mobile-web-app-capable content=yes><meta name=apple-mobile-web-app-status-bar-style content=black-translucent><meta name=apple-mobile-web-app-title content="Izzy's Chimera"><link rel=manifest href=manifest.json><link rel=apple-touch-icon href=apple-touch-icon.png><link rel=icon type=image/png href=icon-192.png><title>PR day • Warm-up planner</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:calc(22px + env(safe-area-inset-top)) calc(14px + env(safe-area-inset-right)) calc(22px + env(safe-area-inset-bottom)) calc(14px + env(safe-area-inset-left));max-width:1050px;background:#101c24;color:#edf5f8;font:16px/1.45 system-ui}h1,h2,p{margin:0 0 12px}h1{font-size:clamp(29px,5vw,46px);letter-spacing:-1.5px}small,label,summary{font-size:14px;color:#bfd1dc}b,summary{color:#aef3bf}header{display:flex;align-items:center;justify-content:space-between;letter-spacing:2px;font-size:12px}button,input,select{border:1px solid #587281;border-radius:8px;padding:10px;background:#101c24;color:white;font:inherit;width:100%}button{width:auto;font-size:14px;cursor:pointer}section,article{background:#1b2c37;padding:16px;border-radius:15px;margin:14px 0}section,main,.inputs{display:grid;gap:12px;grid-template-columns:repeat(3,1fr)}.inputs{grid-template-columns:1.4fr 1fr}.full{grid-column:1/-1}main{align-items:start}article{margin:0}input,select{margin-top:5px;font-size:18px}summary{cursor:pointer}table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}td,th{padding:10px 2px;text-align:right;border-bottom:1px solid #39505b}td:first-child,th:first-child{text-align:left}td:nth-child(2){font-weight:750;color:#aef3bf;font-size:17px}th{color:#bfd1dc;font-size:12px}output{display:block;padding:13px 0}output h3{margin:18px 0 4px;font-size:13px;letter-spacing:1.5px;color:#ffd58c}article p{font-size:14px;color:#c9dce5}details{margin-top:20px}details p{margin-top:10px}label{min-width:0}strong{color:#ffd58c}.act{position:sticky;bottom:0;z-index:2;padding:22px 0 calc(10px + env(safe-area-inset-bottom));margin-top:6px;background:linear-gradient(rgba(16,28,36,0),#101c24 40%)}button.pr{display:block;width:100%;padding:16px;border:0;border-radius:12px;background:#aef3bf;color:#0b1a12;font-size:20px;font-weight:800;letter-spacing:1px}button.pr:active{background:#8fe0a4}@media(max-width:910px){main{grid-template-columns:1fr}body{max-width:560px}}@media print{body,article,section,body *{color:black!important;background:white}main{display:block}article{break-inside:avoid}button,.act{display:none}td{padding:3px}}
+</style>
+<p><a href="./" style="color:#aef3bf;font-size:14px;text-decoration:none">&larr; Back to workout</a></p>
+<header><b>STRENGTH &nbsp; / &nbsp; PR DAY</b><button onclick="window.print()">Print / PDF</button></header>
+<h1>Warm-up planner</h1>
+<p>Enter your last hard working set for each lift: total weight including the bar, the reps you got, and how many more you could have done. Use 1–10 clean, unassisted reps, ideally 3–5. You can fill in just one lift. Then tap the PR button.</p>
+<section><label>Units<select id="unit"><option>lb</option><option>kg</option></select></label><label>Bar weight<input id="bar" type=number step=any value=45 inputmode=decimal></label><label>Smallest plate<input id="plate" type=number step=any value=2.5 inputmode=decimal></label></section>
+<p><b>Start with 5 minutes</b> of easy walking or cycling. Have a qualified coach supervise max testing. Use rack safeties and trained spotters for squat and bench. Stop for pain or loss of control. Skip the PR if a warm-up feels unusually heavy.</p>
+<main></main>
+<div class=act><button class=pr id=pr>PR</button></div>
+<details open><summary>Reading your sets</summary><p>Rest times are in minutes after each set. “Per side” is the total plate weight on each end of the bar. Use matching plates. Check that your gym has the needed pairs. Changing units resets all weights.</p><p>The estimate uses the Epley formula, weight × (1 + reps ÷ 30), where reps is the reps you did plus the reps you had left. A single with nothing left uses the actual weight. This is a planning estimate, not a target. Loads round down to the nearest pair of small plates. Repeated loads and loads below the bar are skipped. If the bar alone feels heavy, start with a lighter training bar and update its weight.</p><p>Only take the optional 85% single if 80% moved easily. Rest 3–5 minutes before any attempt. Let your coach choose the next weight based on your technique and speed.</p><p>Watch bar speed through the ramp. If the 80% single is clearly slower than the 70% set, stop adding weight: rest longer and start your attempts lower.</p><p>The three attempts are a guide. Make the opener one you are certain of, the second a confident step, and the third a try at your estimated max. If you already have a heavier lift on record, plan your attempts around that number instead, and add one small plate step on the third only if the second moved fast. Rest 4–5 minutes between attempts. If the second attempt was slow, repeat it or stay close to it instead of jumping.</p></details>
+<script>
+const $=id=>document.getElementById(id),main=document.querySelector('main');
+let built=0;
+const lifts=[['Squat','Do 8 bodyweight squats. Brace before each rep and use your usual depth.'],['Bench press','Do 10 arm circles each way. Set your feet and pause the bar briefly on your chest.'],['Deadlift','Do 8 unloaded hip hinges. Use light full-size plates or blocks for normal bar height. Reset every rep.']];
+main.innerHTML=lifts.map(([name,cue],i)=>`<article><h2><b>0${i+1}</b> &nbsp;${name}</h2><p>${cue}</p><div class=inputs><label>Total weight<input aria-label="${name} weight" type=number step=any inputmode=decimal id=w${i}></label><label>Reps<input aria-label="${name} reps" type=number inputmode=numeric id=r${i}></label><label class=full>Reps left in the tank<select aria-label="${name} reps left" id=f${i}><option value=0>0 (could not do another)<option value=1>1 more rep<option value=2>2 more reps<option value=3>3 or more</select></label></div><output id=o${i} aria-live=polite></output></article>`).join('');
+function render(){
+const b=+$('bar').value,d=2*+$('plate').value,u=$('unit').value;
+const ld=x=>b+d*Math.floor((x-b)/d+1e-8);
+lifts.forEach((_,i)=>{
+let w=+$('w'+i).value,r=+$('r'+i).value,q=+$('f'+i).value,o=$('o'+i);
+if(!(b>0&&d>0)){o.textContent='Check bar and plate weights.';return}
+if(!w&&!r){o.textContent='Enter your set above.';return}
+if(!built){o.textContent='Tap the PR button to build this warm-up.';return}
+if(w<b||!Number.isInteger(r)||r<1||r>10){o.textContent='Use at least the bar weight and 1–10 whole reps.';return}
+let n=r+q,e=n<2?w:w*(1+n/30),last=0,rows='',att='';
+const row=(lab,load,x,t)=>'<tr><td>'+lab+'</td><td>'+ +load.toFixed(4)+' × '+x+'</td><td>'+ +((load-b)/2).toFixed(4)+'</td><td>'+t+'</td></tr>';
+let sets=[[0,i===1?8:5,'1'],[40,5,'1'],[55,3,'1–2'],[70,2,'2–3'],[80,1,'3–5'],[85,1,'3–5']];
+if(i===2)sets.shift();
+for(let [pct,x,t] of sets){
+let load=pct?ld(e*pct/100):b;
+if(load<b||load<=last||load>e*.85+1e-8)continue;
+last=load;
+rows+=row(pct?pct+'%'+(pct===85?'*':''):'Bar',load,x,t)
+}
+for(let [lab,pct,t] of [['Opener',90,'4–5'],['Second',96,'4–5'],['Third · max try',100,'5']]){
+let load=ld(e*pct/100);
+if(load<b||load<=last)continue;
+last=load;
+att+=row(lab,load,1,t)
+}
+o.innerHTML='<b>Estimated max &nbsp; '+ +e.toFixed(1)+' '+u+'</b>'+(rows?'<h3>WARM-UP</h3><table><tr><th>Set</th><th>'+u+' × reps</th><th>Per side</th><th>Rest</th></tr>'+rows+'</table><small>* Optional if the previous set felt easy.</small>'+(att?'<h3>PR ATTEMPTS</h3><table><tr><th>Attempt</th><th>'+u+' × reps</th><th>Per side</th><th>Rest</th></tr>'+att+'</table>':''):'<p>Use a lighter bar for warm-ups.</p>')+(rows&&b>e*.4?'<p><strong>Use a lighter bar for the early sets.</strong></p>':'')+(n>6?'<p><strong>Estimates are less reliable above 6 reps. A heavy set of 3–5 gives a better read.</strong></p>':'')
+})}
+$('pr').onclick=()=>{built=1;render();const t=main.querySelector('table');if(t)t.scrollIntoView({behavior:'smooth',block:'start'})};
+$('unit').onchange=()=>{let kg=$('unit').value==='kg';$('bar').value=kg?20:45;$('plate').value=kg?1.25:2.5;main.querySelectorAll('input').forEach(x=>x.value='');main.querySelectorAll('select').forEach(x=>x.value=0);render()};
+document.oninput=render;render()
+</script></html>
